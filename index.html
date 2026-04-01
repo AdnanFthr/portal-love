@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adnan & Cindy's Love Portal 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --accent: #f8b500;
+            --dark: #2c3e50;
+            --light: #fff5f7;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --love-gradient: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--love-gradient);
+            border-radius: 5px;
+        }
+
+        /* Floating Hearts Animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--primary);
+            opacity: 0;
+            animation: float 10s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 2rem;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--love-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--love-gradient);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: var(--gradient);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: move 20s linear infinite;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero .names {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #ffd700, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Love Counter Section */
+        .counter-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+            position: relative;
+            display: block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '💕';
+            position: absolute;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .counter-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .counter-box {
+            background: var(--love-gradient);
+            color: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(196, 69, 105, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .counter-box:hover {
+            transform: translateY(-10px);
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .start-date {
+            margin-top: 2rem;
+            font-style: italic;
+            color: var(--secondary);
+        }
+
+        /* Memory Gallery */
+        .gallery-section {
+            padding: 5rem 2rem;
+            background: var(--light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 300px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .gallery-placeholder span {
+            font-size: 1rem;
+        }
+
+        .upload-btn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .upload-btn {
+            opacity: 1;
+        }
+
+        /* Love Notes Section */
+        .notes-section {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .notes-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .note-input-area {
+            background: var(--light);
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .note-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            resize: vertical;
+            min-height: 100px;
+            margin-bottom: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .note-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-send {
+            background: var(--love-gradient);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+        }
+
+        .notes-display {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .note-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.5s ease;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .note-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .note-author {
+            font-weight: 600;
+        }
+
+        .delete-note {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .delete-note:hover {
+            color: #ff4444;
+        }
+
+        /* Games Section */
+        .games-section {
+            padding: 5rem 2rem;
+            background: var(--gradient);
+            color: white;
+        }
+
+        .games-section .section-title {
+            color: white;
+        }
+
+        .games-section .section-title::after {
+            content: '🎮';
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.95);
+            color: var(--dark);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .quiz-container {
+            margin-top: 1rem;
+            text-align: left;
+        }
+
+        .quiz-question {
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .quiz-btn {
+            background: var(--light);
+            border: 2px solid var(--primary);
+            padding: 0.8rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .quiz-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quiz-btn.correct {
+            background: #2ecc71;
+            border-color: #2ecc71;
+            color: white;
+        }
+
+        .quiz-btn.wrong {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        .love-calc {
+            margin-top: 1rem;
+        }
+
+        .calc-inputs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .calc-inputs input {
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .calc-result {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-top: 1rem;
+            min-height: 3rem;
+        }
+
+        /* Music Section - UPDATED */
+        .music-section {
+            padding: 5rem 2rem;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .music-player {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .now-playing {
+            margin-bottom: 1.5rem;
+        }
+
+        .album-art {
+            width: 200px;
+            height: 200px;
+            background: var(--love-gradient);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(196, 69, 105, 0.3);
+        }
+
+        .album-art::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .album-art.playing {
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .visualizer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .visualizer.active {
+            opacity: 1;
+        }
+
+        .bar {
+            width: 4px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            from { height: 5px; }
+            to { height: 25px; }
+        }
+
+        .song-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .artist {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .progress-container {
+            margin: 1.5rem 0;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #eee;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--love-gradient);
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.1s;
+        }
+
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .control-btn:hover {
+            background: var(--light);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .play-btn {
+            font-size: 2.5rem;
+            color: var(--primary);
+            width: 60px;
+            height: 60px;
+            background: var(--love-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(196, 69, 105, 0.4);
+        }
+
+        .play-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 4px;
+            -webkit-appearance: none;
+            background: #ddd;
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .playlist {
+            margin-top: 2rem;
+            text-align: left;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .playlist-item {
+            padding: 0.8rem;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .playlist-item:hover {
+            background: var(--light);
+        }
+
+        .playlist-item.active {
+            background: var(--love-gradient);
+            color: white;
+        }
+
+        .playlist-item.playing::before {
+            content: '▶';
+            font-size: 0.8rem;
+        }
+
+        .add-music-btn {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background: var(--light);
+            border: 2px dashed var(--primary);
+            color: var(--primary);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .add-music-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-style: solid;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-quote {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .footer-names {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .names {
+                font-size: 2.5rem;
+            }
+
+            .counter-number {
+                font-size: 2rem;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .album-art {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* Modal for adding music */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .modal-btn.primary {
+            background: var(--love-gradient);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: #eee;
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <div class="logo">A&C Love Portal</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#counter">Timer Cinta</a></li>
+                <li><a href="#gallery">Galeri</a></li>
+                <li><a href="#notes">Catatan</a></li>
+                <li><a href="#games">Games</a></li>
+                <li><a href="#music">Musik</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Selamat Datang di Dunia Kita</h1>
+            <div class="names">Adnan & Cindy</div>
+            <p>Setiap momen bersamamu adalah petualangan yang tak terlupakan ✨</p>
+            <a href="#counter" class="btn-primary">Lihat Perjalanan Kita</a>
+        </div>
+    </section>
+
+    <!-- Love Counter -->
+    <section class="counter-section" id="counter">
+        <h2 class="section-title">Waktu Bersama</h2>
+        <div class="counter-container">
+            <div class="counter-box">
+                <span class="counter-number" id="days">0</span>
+                <span class="counter-label">Hari</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="hours">0</span>
+                <span class="counter-label">Jam</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="minutes">0</span>
+                <span class="counter-label">Menit</span>
+            </div>
+            <div class="counter-box">
+                <span class="counter-number" id="seconds">0</span>
+                <span class="counter-label">Detik</span>
+            </div>
+        </div>
+        <p class="start-date">Sejak: <input type="date" id="startDate" value="2024-01-01" style="border: none; background: transparent; font-family: inherit; color: var(--secondary); cursor: pointer;"></p>
+    </section>
+
+    <!-- Memory Gallery -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Galeri Kenangan</h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <div class="gallery-item" onclick="uploadImage(0)">
+                <div class="gallery-placeholder">
+                    📸
+                    <span>Klik untuk upload foto</span>
+                </div>
+                <button class="upload-btn">+ Tambah Foto</button>
+            </div>
+            <div class="gallery-item" onclick="uploadImage(1)">
+                <div class="gallery-placeholder">
+                    🎆
+                    <span>Momen Spesial</span>
+                </div>
+                <button class="upload-btn">+ Tambah Foto</button>
+            </div>
+            <div class="gallery-item" onclick="uploadImage(2)">
+                <div class="gallery-placeholder">
+                    🌅
+                    <span>Date Bareng</span>
+                </div>
+                <button class="upload-btn">+ Tambah Foto</button>
+            </div>
+            <div class="gallery-item" onclick="uploadImage(3)">
+                <div class="gallery-placeholder">
+                    💑
+                    <span>Foto Bersama</span>
+                </div>
+                <button class="upload-btn">+ Tambah Foto</button>
+            </div>
+        </div>
+        <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+    </section>
+
+    <!-- Love Notes -->
+    <section class="notes-section" id="notes">
+        <h2 class="section-title">Papan Pesan Cinta</h2>
+        <div class="notes-container">
+            <div class="note-input-area">
+                <select id="noteAuthor" style="margin-bottom: 1rem; padding: 0.5rem; border-radius: 5px; border: 2px solid #ddd;">
+                    <option value="Adnan">Dari: Adnan 💙</option>
+                    <option value="Cindy">Dari: Cindy 💗</option>
+                </select>
+                <textarea class="note-input" id="noteInput" placeholder="Tulis pesan manis untuk pasanganmu di sini..."></textarea>
+                <button class="btn-send" onclick="addNote()">Kirim Pesan 💌</button>
+            </div>
+            <div class="notes-display" id="notesDisplay">
+                <!-- Notes will appear here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="games-section" id="games">
+        <h2 class="section-title">Mini Games</h2>
+        <div class="games-grid">
+            <!-- Quiz Game -->
+            <div class="game-card">
+                <div class="game-icon">❓</div>
+                <h3>Quiz: Seberapa Kenal?</h3>
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-question" id="quizQuestion">Siapa yang lebih suka makan manis?</div>
+                    <div class="quiz-options" id="quizOptions">
+                        <button class="quiz-btn" onclick="checkAnswer(this, 'Adnan')">Adnan</button>
+                        <button class="quiz-btn" onclick="checkAnswer(this, 'Cindy')">Cindy</button>
+                    </div>
+                    <div id="quizResult" style="margin-top: 1rem; font-weight: 600;"></div>
+                    <button class="btn-send" onclick="nextQuestion()" style="margin-top: 1rem; display: none;" id="nextBtn">Pertanyaan Selanjutnya</button>
+                </div>
+            </div>
+
+            <!-- Love Calculator -->
+            <div class="game-card">
+                <div class="game-icon">💕</div>
+                <h3>Love Calculator</h3>
+                <div class="love-calc">
+                    <div class="calc-inputs">
+                        <input type="text" id="name1" placeholder="Nama Kamu" value="Adnan">
+                        <input type="text" id="name2" placeholder="Nama Pasangan" value="Cindy">
+                    </div>
+                    <button class="btn-send" onclick="calculateLove()">Hitung Kecocokan 🔮</button>
+                    <div class="calc-result" id="calcResult"></div>
+                </div>
+            </div>
+
+            <!-- Random Date Ideas -->
+            <div class="game-card">
+                <div class="game-icon">🎲</div>
+                <h3>Ide Kencan Random</h3>
+                <p id="dateIdea">Klik tombol untuk mendapatkan ide kencan seru!</p>
+                <button class="btn-send" onclick="randomDateIdea()" style="margin-top: 1rem;">Dapatkan Ide 🎡</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section - UPDATED WITH REAL AUDIO -->
+    <section class="music-section" id="music">
+        <h2 class="section-title">Playlist Cinta</h2>
+        
+        <!-- Hidden Audio Element -->
+        <audio id="audioPlayer" preload="metadata"></audio>
+        
+        <div class="music-player">
+            <div class="now-playing">
+                <div class="album-art" id="albumArt">
+                    🎵
+                    <div class="visualizer" id="visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                </div>
+                <div class="song-title" id="songTitle">Pilih lagu favoritmu</div>
+                <div class="artist" id="artist">Adnan & Cindy</div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar" onclick="seek(event)">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-btn" onclick="prevSong()">⏮</button>
+                <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+                <button class="control-btn" onclick="nextSong()">⏭</button>
+            </div>
+
+            <!-- Volume -->
+            <div class="volume-control">
+                <span>🔊</span>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70" oninput="setVolume(this.value)">
+            </div>
+
+            <!-- Playlist -->
+            <div class="playlist" id="playlist">
+                <!-- Songs will be loaded here -->
+            </div>
+
+            <button class="add-music-btn" onclick="openMusicModal()">+ Tambah Lagu Sendiri</button>
+        </div>
+    </section>
+
+    <!-- Modal for Adding Music -->
+    <div class="modal" id="musicModal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 1rem; color: var(--dark);">Tambah Lagu Baru</h3>
+            <input type="text" class="modal-input" id="newSongTitle" placeholder="Judul Lagu">
+            <input type="text" class="modal-input" id="newSongArtist" placeholder="Artis">
+            <input type="file" class="modal-input" id="newSongFile" accept="audio/*">
+            <p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">Atau masukkan URL audio:</p>
+            <input type="url" class="modal-input" id="newSongUrl" placeholder="https://example.com/song.mp3">
+            
+            <div class="modal-buttons">
+                <button class="modal-btn secondary" onclick="closeMusicModal()">Batal</button>
+                <button class="modal-btn primary" onclick="addNewSong()">Tambah</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-quote">"Cinta bukan tentang seberapa lama bersama, tapi seberapa indah setiap momennya."</p>
+            <p class="footer-names">Dibuat dengan 💕 oleh Adnan untuk Cindy</p>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.8;">©2026 Adnan & Cindy Love Portal</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['💕', '💖', '💗', '💓', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 10000);
+            }, 1000);
+        }
+
+        // Navigation scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobileMenu').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+
+        // Love Counter
+        let startDate = new Date(localStorage.getItem('startDate') || '2024-01-01');
+        document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+        
+        document.getElementById('startDate').addEventListener('change', (e) => {
+            startDate = new Date(e.target.value);
+            localStorage.setItem('startDate', startDate);
+        });
+
+        function updateCounter() {
+            const now = new Date();
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Gallery Upload
+        let currentUploadIndex = 0;
+        
+        function uploadImage(index) {
+            currentUploadIndex = index;
+            document.getElementById('imageInput').click();
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const items = document.querySelectorAll('.gallery-item');
+                    items[currentUploadIndex].innerHTML = `
+                        <img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <button class="upload-btn" onclick="event.stopPropagation(); uploadImage(${currentUploadIndex})">Ganti Foto</button>
+                    `;
+                    localStorage.setItem(`gallery_${currentUploadIndex}`, e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Load saved images
+        function loadGallery() {
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach((item, index) => {
+                const saved = localStorage.getItem(`gallery_${index}`);
+                if (saved) {
+                    item.innerHTML = `
+                        <img src="${saved}" style="width: 100%; height: 100%; object-fit: cover;">
+                        <button class="upload-btn" onclick="event.stopPropagation(); uploadImage(${index})">Ganti Foto</button>
+                    `;
+                }
+            });
+        }
+
+        // Love Notes
+        function loadNotes() {
+            const notes = JSON.parse(localStorage.getItem('loveNotes') || '[]');
+            const display = document.getElementById('notesDisplay');
+            display.innerHTML = '';
+            
+            notes.reverse().forEach((note, index) => {
+                const noteCard = document.createElement('div');
+                noteCard.className = 'note-card';
+                noteCard.innerHTML = `
+                    <button class="delete-note" onclick="deleteNote(${notes.length - 1 - index})">×</button>
+                    <div class="note-header">
+                        <span class="note-author">${note.author}</span>
+                        <span>${new Date(note.date).toLocaleString('id-ID')}</span>
+                    </div>
+                    <p>${note.content}</p>
+                `;
+                display.appendChild(noteCard);
+            });
+        }
+
+        function addNote() {
+            const content = document.getElementById('noteInput').value;
+            const author = document.getElementById('noteAuthor').value;
+            
+            if (!content.trim()) return;
+            
+            const notes = JSON.parse(localStorage.getItem('loveNotes') || '[]');
+            notes.push({
+                content: content,
+                author: author,
+                date: new Date().toISOString()
+            });
+            
+            localStorage.setItem('loveNotes', JSON.stringify(notes));
+            document.getElementById('noteInput').value = '';
+            loadNotes();
+        }
+
+        function deleteNote(index) {
+            const notes = JSON.parse(localStorage.getItem('loveNotes') || '[]');
+            notes.splice(index, 1);
+            localStorage.setItem('loveNotes', JSON.stringify(notes));
+            loadNotes();
+        }
+
+        // Quiz Game
+        const quizData = [
+            { q: "21 Oktober ulang tahun siapa?", a: "Adnan" },
+            { q: "19 September ulang tahun siapa?", a: "Cindy" },
+            { q: "Siapa yang lebih suka minum es coklat?", a: "Adnan" },
+            { q: "Siapa yang lebih sering ketiduran?", a: "Cindy" },
+            { q: "Siapa yang lebih jago masak?", a: "Cindy" },
+            { q: "Siapa yang lebih suka nonton anime?", a: "Adnan" },
+            { q: "Siapa yang lebih suka nonton horror?", a: "Cindy" },
+            { q: "Siapa yang tipe orangnya geli saat disentuh?", a: "Adnan" },
+            { q: "Siapa yang gak suka pedes?", a: "Cindy" },
+            { q: "Siapa yang suka main dirumah aja?", a: "Adnan" },
+            { q: "Siapa yang suka main keluar rumah?", a: "Cindy" },
+        ];
+        
+        let currentQuestion = 0;
+        
+        function checkAnswer(btn, answer) {
+            const correct = quizData[currentQuestion].a;
+            const buttons = document.querySelectorAll('.quiz-btn');
+            
+            buttons.forEach(b => {
+                b.disabled = true;
+                if (b.textContent === correct) {
+                    b.classList.add('correct');
+                } else if (b === btn && answer !== correct) {
+                    b.classList.add('wrong');
+                }
+            });
+            
+            const result = document.getElementById('quizResult');
+            if (answer === correct) {
+                result.textContent = 'Benar! 🎉';
+                result.style.color = '#2ecc71';
+            } else {
+                result.textContent = `Salah! Jawabannya ${correct} 😅`;
+                result.style.color = '#e74c3c';
+            }
+            
+            document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+        
+        function nextQuestion() {
+            currentQuestion = (currentQuestion + 1) % quizData.length;
+            document.getElementById('quizQuestion').textContent = quizData[currentQuestion].q;
+            document.getElementById('quizResult').textContent = '';
+            document.getElementById('nextBtn').style.display = 'none';
+            
+            const buttons = document.querySelectorAll('.quiz-btn');
+            buttons.forEach(b => {
+                b.disabled = false;
+                b.classList.remove('correct', 'wrong');
+            });
+        }
+
+        // Love Calculator
+        function calculateLove() {
+            const name1 = document.getElementById('name1').value.toLowerCase().trim();
+            const name2 = document.getElementById('name2').value.toLowerCase().trim();
+            
+            if (!name1 || !name2) {
+                alert('Masukkan kedua nama dulu ya! 💕');
+                return;
+            }
+            
+            let score;
+            // Special case for Adnan and Cindy - always 90-100%
+            const isAdnanCindy = (name1 === 'adnan' && name2 === 'cindy') || (name1 === 'cindy' && name2 === 'adnan');
+            
+            if (isAdnanCindy) {
+                score = Math.floor(Math.random() * 11) + 90; // Random 90-100
+            } else {
+                score = Math.floor(Math.random() * 41) + 30; // Random 30-70
+            }
+            
+            const result = document.getElementById('calcResult');
+            result.textContent = '0%';
+            
+            let current = 0;
+            const interval = setInterval(() => {
+                current++;
+                result.textContent = current + '%';
+                if (current >= score) {
+                    clearInterval(interval);
+                    if (score >= 90) {
+                        result.textContent += ' 💕✨🔥';
+                    } else if (score > 60) {
+                        result.textContent += ' 💕';
+                    } else {
+                        result.textContent += ' 💔';
+                    }
+                }
+            }, 20);
+        }
+
+        // Random Date Ideas
+        const dateIdeas = [
+            "Picnic di taman atau danau sambil ngemil 🍕",
+            "Maraton film favorit berdua 🎬",
+            "Jalan-jalan sambil jajan cemilan 🌆",
+            "Main board game atau video game berdua (Mobile Legend) 🎮",
+            "Sunrise hunting di tempat favorit (Danau SMB) 🌅",
+            "Karaoke date 🎤",
+            "Foto-foto aesthetic di kota 🏙️",
+        ];
+
+        function randomDateIdea() {
+            const idea = dateIdeas[Math.floor(Math.random() * dateIdeas.length)];
+            document.getElementById('dateIdea').textContent = idea;
+            document.getElementById('dateIdea').style.animation = 'none';
+            setTimeout(() => {
+                document.getElementById('dateIdea').style.animation = 'fadeInUp 0.5s ease';
+            }, 10);
+        }
+
+        // ============================================
+        // REAL MUSIC PLAYER FUNCTIONALITY
+        // ============================================
+        
+        const audio = document.getElementById('audioPlayer');
+        let isPlaying = false;
+        let currentSongIndex = 0;
+        
+        // Default playlist with sample audio URLs (using royalty-free music)
+        let playlist = JSON.parse(localStorage.getItem('playlist')) || [
+            { 
+                title: "Perfect", 
+                artist: "Ed Sheeran", 
+                url: "music-default/Ed Sheeran - Perfect.mp3", // Sample audio
+                icon: "🎵",
+                isSample: true
+            },
+            { 
+                title: "A Thousand Years", 
+                artist: "Christina Perri", 
+                url: "music-default/Christina Perri - A Thousand Years.mp3", // Sample audio
+                icon: "🎶",
+                isSample: true
+            },
+            { 
+                title: "Message In A Bottle", 
+                artist: "Taylor Swift", 
+                url: "music-default/Taylor Swift - Message In A Bottle.mp3", // Sample audio
+                icon: "🎵",
+                isSample: true
+            },
+            { 
+                title: "Twilight Zone", 
+                artist: "Ariana Grand", 
+                url: "music-default/Ariana Grande - Twilight Zone.mp3", // Sample audio
+                icon: "🎶",
+                isSample: true
+            }
+        ];
+
+        function initPlaylist() {
+            const playlistEl = document.getElementById('playlist');
+            playlistEl.innerHTML = '';
+            
+            playlist.forEach((song, index) => {
+                const item = document.createElement('div');
+                item.className = 'playlist-item';
+                if (index === currentSongIndex) item.classList.add('active');
+                item.innerHTML = `${song.icon} ${song.title} - ${song.artist}`;
+                item.onclick = () => selectSong(index);
+                playlistEl.appendChild(item);
+            });
+        }
+
+        function selectSong(index) {
+            currentSongIndex = index;
+            const song = playlist[index];
+            
+            // Update UI
+            document.getElementById('songTitle').textContent = song.title;
+            document.getElementById('artist').textContent = song.artist;
+            document.getElementById('albumArt').textContent = song.icon;
+            
+            // Update playlist active state
+            document.querySelectorAll('.playlist-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Load audio
+            audio.src = song.url;
+            audio.load();
+            
+            // Auto play if was playing
+            if (isPlaying) {
+                playAudio();
+            } else {
+                updatePlayButton();
+            }
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                playAudio();
+            } else {
+                pauseAudio();
+            }
+        }
+
+        function playAudio() {
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    isPlaying = true;
+                    updatePlayButton();
+                    document.getElementById('albumArt').classList.add('playing');
+                    document.getElementById('visualizer').classList.add('active');
+                }).catch(error => {
+                    console.log("Autoplay prevented:", error);
+                    alert("Klik play lagi untuk memutar musik! 🎵");
+                });
+            }
+        }
+
+        function pauseAudio() {
+            audio.pause();
+            isPlaying = false;
+            updatePlayButton();
+            document.getElementById('albumArt').classList.remove('playing');
+            document.getElementById('visualizer').classList.remove('active');
+        }
+
+        function updatePlayButton() {
+            document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % playlist.length;
+            selectSong(currentSongIndex);
+        }
+
+        function prevSong() {
+            currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+            selectSong(currentSongIndex);
+        }
+
+        // Progress bar
+        audio.addEventListener('timeupdate', () => {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('currentTime').textContent = formatTime(audio.currentTime);
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+            document.getElementById('duration').textContent = formatTime(audio.duration);
+        });
+
+        audio.addEventListener('ended', () => {
+            nextSong();
+        });
+
+        function seek(event) {
+            const progressBar = document.getElementById('progressBar');
+            const clickX = event.offsetX;
+            const width = progressBar.offsetWidth;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        }
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function setVolume(value) {
+            audio.volume = value / 100;
+        }
+
+        // Add new song modal
+        function openMusicModal() {
+            document.getElementById('musicModal').classList.add('active');
+        }
+
+        function closeMusicModal() {
+            document.getElementById('musicModal').classList.remove('active');
+        }
+
+        function addNewSong() {
+            const title = document.getElementById('newSongTitle').value;
+            const artist = document.getElementById('newSongArtist').value;
+            const fileInput = document.getElementById('newSongFile');
+            const urlInput = document.getElementById('newSongUrl').value;
+            
+            if (!title || !artist) {
+                alert('Judul dan artis harus diisi! 🎵');
+                return;
+            }
+            
+            let songUrl = urlInput;
+            
+            // Handle file upload
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    songUrl = e.target.result;
+                    saveNewSong(title, artist, songUrl, false);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else if (songUrl) {
+                saveNewSong(title, artist, songUrl, false);
+            } else {
+                alert('Pilih file audio atau masukkan URL! 🎵');
+                return;
+            }
+        }
+
+        function saveNewSong(title, artist, url, isSample) {
+            playlist.push({
+                title: title,
+                artist: artist,
+                url: url,
+                icon: "🎵",
+                isSample: isSample
+            });
+            
+            localStorage.setItem('playlist', JSON.stringify(playlist));
+            initPlaylist();
+            closeMusicModal();
+            
+            // Clear inputs
+            document.getElementById('newSongTitle').value = '';
+            document.getElementById('newSongArtist').value = '';
+            document.getElementById('newSongFile').value = '';
+            document.getElementById('newSongUrl').value = '';
+            
+            alert('Lagu berhasil ditambahkan! 🎉');
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            createHearts();
+            loadGallery();
+            loadNotes();
+            initPlaylist();
+            selectSong(0);
+            
+            // Set initial volume
+            audio.volume = 0.7;
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('musicModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('musicModal')) {
+                closeMusicModal();
+            }
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
